@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- No script can run on this page. -->
 <meta http-equiv="Content-Security-Policy" content="script-src 'none'">
-<title>Phông chữ này biết tiếng Việt</title>
-<meta name="description" content="Một phông chữ tự gạch đỏ lỗi chính tả tiếng Việt ngay khi bạn gõ. Trang này không có JavaScript và chỉ có ba luật CSS.">
+<title>Font chữ này biết tiếng Việt</title>
+<meta name="description" content="Một font chữ tự gạch đỏ lỗi chính tả tiếng Việt ngay khi bạn gõ. Trang này không chạy JavaScript và chỉ dùng bốn CSS rule.">
 <!-- All the CSS on this page. Nothing here colours or underlines text. -->
 <style>
 @font-face {
@@ -22,29 +22,31 @@ textarea {
   width: 100%;
   box-sizing: border-box;
 }
+svg {
+  max-width: 100%;
+  height: auto;
+}
 </style>
 </head>
 <body>
 
-<h1 class="vn">Phông chữ này biết tiếng Vieejt.</h1>
+<h1 class="vn">Font chữ này biết tiếng Vieejt.</h1>
 
-<p>Chữ cuối cùng của dòng trên bị gõ sai, và chính phông chữ đã tô đỏ và gạch chân chữ đó. Phông chữ thuộc 7.946 âm tiết tiếng Việt, và nó soát từng từ ngay lúc trình duyệt vẽ chữ lên màn hình.</p>
+<p>Chữ cuối cùng ở dòng trên bị gõ sai, và chính bản thân font đã tự tô đỏ kèm gạch chân lượn sóng cho nó. Font này nhớ sẵn 7.946 âm tiết tiếng Việt rồi tự soát từng từ ngay lúc trình duyệt render chữ lên màn hình — không cần JavaScript, không cần extension.</p>
 
-<p>Phông chữ làm việc giống cô giáo lớp Một của bạn, chỉ khác là nó không gọi phụ huynh.</p>
+<h2>Gõ thử ngay</h2>
 
-<h2>Bạn gõ thử</h2>
+<p><label for="vo">Xoá đoạn mẫu bên dưới rồi gõ câu của riêng bạn. Thử cố tình gõ sai chính tả, đặt nhầm dấu hoặc quên bật bộ gõ tiếng Việt xem sao:</label></p>
 
-<p><label for="vo">Bạn hãy xoá đoạn văn trong ô dưới đây rồi gõ câu của bạn. Bạn có thể cố ý gõ sai, ví dụ bỏ quên dấu hoặc tắt bộ gõ tiếng Việt.</label></p>
+<textarea id="vo" class="vn" rows="5" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">Hôm nay trời đẹpp quá, mình ngồi quán cà phê gõ thử mấy dòng tiengs Vieejt.
+Lúc quên bật bộ gõ nên chữ cứ nhảy loanj xạ, đặt nhầm dấu như ngưòi hay nưã là đỏ ngay.
+Con mèo vừa đi ngang qua bàn phím nên mình sẽ ko sửa lại đâu, camr ơn mọi người nhiều lắmm!</textarea>
 
-<textarea id="vo" class="vn" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">Thưa cô, hôm nay em nộp bài muộn vì con mèo ngồi lên bàn phím.
-Em xin hứa sẽ ko taí phạm nưã. Em camr ơn cô nhiều lắmm ạ!
-Tái bút: bài này em tự làm, em thề.</textarea>
-
-<p>Một từ đang gõ dở chưa bị gạch ngay. Phông chữ chờ bạn gõ dấu cách hoặc dấu câu rồi mới kết luận, trừ khi không âm tiết nào bắt đầu bằng các chữ cái bạn đã gõ.</p>
+<p>Từ nào đang gõ dở sẽ chưa bị gạch ngay. Font đợi bạn gõ dấu cách hoặc dấu câu rồi mới chốt đúng hay sai — trừ khi ngay từ đầu đã không có âm tiết tiếng Việt nào bắt đầu bằng chuỗi chữ cái bạn vừa gõ.</p>
 
 <h2>Trang này không có JavaScript</h2>
 
-<p>Trang này là HTML thuần và không chạy một dòng JavaScript nào, vì một thẻ meta ở đầu trang chặn mọi script. Trang có đúng ba luật CSS, chép lại nguyên văn dưới đây. Luật thứ nhất nạp tệp phông chữ. Luật thứ hai gán phông chữ cho tiêu đề, ô gõ và các ví dụ. Luật thứ ba chỉnh cỡ chữ và chiều rộng của ô gõ.</p>
+<p>Trang này là HTML thuần và hoàn toàn không chạy JavaScript: ngay đầu trang có thẻ <code>&lt;meta&gt;</code> bật <code>Content-Security-Policy</code> chặn toàn bộ script. Phần style của cả trang chỉ có đúng bốn CSS rule, chép nguyên văn bên dưới — nạp file font, áp font cho chữ mẫu, chỉnh kích thước ô nhập liệu và co giãn khung SVG cho gọn màn hình.</p>
 
 <pre>@font-face {
   font-family: "Iosevka Vieejt";
@@ -58,133 +60,677 @@ textarea {
   font-size: 1.4em;
   width: 100%;
   box-sizing: border-box;
+}
+svg {
+  max-width: 100%;
+  height: auto;
 }</pre>
 
-<p>Không có luật nào tô màu đỏ hay gạch chân. Bạn có thể bấm chuột phải rồi chọn "Xem nguồn trang" để kiểm tra.</p>
+<p>Không có CSS rule nào tô màu đỏ hay kẻ gạch chân chữ. Bạn có thể bấm chuột phải rồi chọn "Xem nguồn trang" (View Page Source) để tự kiểm chứng.</p>
 
 <hr>
 
-<h2>Phông chữ làm việc đó như thế nào</h2>
+<h2>Bên dưới font hoạt động thế nào?</h2>
 
-<p>Phông chữ chứa danh sách âm tiết tiếng Việt, được viết lại thành các luật thay hình chữ. Khi trình duyệt vẽ chữ, nó chạy các luật đó, và từ nào không có trong danh sách thì bị đổi sang hình chữ màu đỏ. Chín mục dưới đây giải thích từng bước.</p>
+<p>Ý tưởng cốt lõi khá gọn: nén toàn bộ 7.946 âm tiết tiếng Việt thành một <strong>finite state machine</strong> (DFA), rồi biên dịch nó thành các <strong>OpenType substitution rule</strong> nhúng thẳng vào file font. Mỗi khi trình duyệt vẽ chữ, <strong>shaping engine</strong> sẽ tự chạy máy trạng thái đó trên từng từ và đổi các từ sai sang <strong>color glyph</strong> màu đỏ.</p>
 
-<h3>1. Phông chữ nào cũng có luật thay hình chữ</h3>
+<figure>
+<svg width="800" height="208" viewBox="0 0 800 208" role="img" aria-label="Tổng quan luồng xử lý bên trong font từ chuỗi ký tự đến hiển thị màn hình">
+  <defs>
+    <marker id="d1-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111"/>
+    </marker>
+    <marker id="d1-arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#777"/>
+    </marker>
+  </defs>
 
-<p>Một tệp phông chữ chứa hai thứ. Thứ nhất là các hình chữ, tiếng Anh gọi là glyph, và mỗi hình chữ là nét vẽ của một chữ cái hoặc một dấu. Thứ hai là các luật thay hình chữ, viết theo chuẩn OpenType.</p>
+  <!-- Stage 1 -->
+  <rect x="2" y="10" width="128" height="78" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="66" y="31" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">1. Văn bản</text>
+  <text x="66" y="52" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#111">"tiếng Vieejt"</text>
+  <text x="66" y="72" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">Unicode đầu vào</text>
 
-<p>Khi trình duyệt hiển thị văn bản, một chương trình gọi là bộ dựng chữ (shaping engine) chọn hình chữ cho từng ký tự rồi áp dụng các luật trong phông chữ. Chrome, Firefox và Android dùng bộ dựng chữ tên là HarfBuzz.</p>
+  <line x1="130" y1="49" x2="156" y2="49" stroke="#111" stroke-width="1.3" marker-end="url(#d1-arrow)"/>
 
-<p>Mỗi luật nói rằng nếu gặp một hình chữ và các hình chữ bên cạnh thoả một điều kiện, thì thay hình chữ đó bằng một hình chữ khác. Ví dụ, nhiều phông chữ thay hai chữ f và i đứng liền nhau bằng một hình nối liền. Chữ Ả Rập cũng cần các luật như vậy để đổi dáng chữ theo vị trí trong từ.</p>
+  <!-- Stage 2 -->
+  <rect x="160" y="10" width="148" height="78" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="234" y="30" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">2. Pass 1 (L → R)</text>
+  <text x="234" y="49" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#111">Chạy Finite State</text>
+  <text x="234" y="64" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#111">Machine, gắn state</text>
+  <text x="234" y="80" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#555">GSUB Chained</text>
 
-<p>Các luật có hai giới hạn. Một luật chỉ nhìn được vài hình chữ đứng gần, và nó chỉ làm được một việc là đổi hình chữ này thành hình chữ khác. Luật không có biến để ghi nhớ, và luật không tra được danh sách. Toàn bộ phần soát chính tả phải được viết trong hai giới hạn đó.</p>
+  <line x1="308" y1="49" x2="334" y2="49" stroke="#111" stroke-width="1.3" marker-end="url(#d1-arrow)"/>
 
-<h3>2. Tiếng Việt có số âm tiết hữu hạn</h3>
+  <!-- Stage 3 -->
+  <rect x="338" y="10" width="148" height="78" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="412" y="30" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">3. Pass 2 (R → L)</text>
+  <text x="412" y="49" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#111">Chốt đúng/sai ở cuối</text>
+  <text x="412" y="64" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#111">từ, lan ngược cả từ</text>
+  <text x="412" y="80" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#555">GSUB Reverse</text>
 
-<p>Trong chữ viết tiếng Việt, mỗi cụm chữ cái nằm giữa hai dấu cách là một âm tiết, và số âm tiết đang dùng là hữu hạn. Chúng tôi gộp một danh sách lấy từ từ điển với một danh sách thống kê từ văn bản thật, và thu được 7.946 âm tiết. Danh sách nhận cả hai cách đặt dấu, ví dụ "hoà" và "hòa", vì cả hai đều được dùng hằng ngày.</p>
+  <line x1="486" y1="49" x2="512" y2="49" stroke="#111" stroke-width="1.3" marker-end="url(#d1-arrow)"/>
 
-<p>Nhờ danh sách, câu hỏi "từ này có viết đúng không" được đổi thành câu hỏi đơn giản hơn là "từ này có nằm trong danh sách không".</p>
+  <!-- Stage 4 -->
+  <rect x="516" y="10" width="140" height="78" fill="#fff" stroke="#d91c1c" stroke-width="1.3"/>
+  <text x="586" y="30" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#d91c1c">4. Color Font</text>
+  <text x="586" y="49" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#111">Vẽ bad glyph</text>
+  <text x="586" y="64" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#111">đỏ + squiggle</text>
+  <text x="586" y="80" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#555">COLR / CPAL</text>
 
-<h3>3. Danh sách được đổi thành một máy trạng thái</h3>
+  <line x1="656" y1="49" x2="682" y2="49" stroke="#111" stroke-width="1.3" marker-end="url(#d1-arrow)"/>
 
-<p>Luật trong phông chữ không tra được danh sách, nên chúng tôi đổi danh sách thành một máy trạng thái hữu hạn (finite automaton). Máy gồm các trạng thái được đánh số và một bảng chuyển. Máy bắt đầu ở trạng thái 0 và đọc từ trái sang phải, mỗi lần một chữ cái. Với trạng thái hiện tại và chữ cái vừa đọc, bảng chuyển cho biết trạng thái tiếp theo.</p>
+  <!-- Stage 5 -->
+  <rect x="686" y="10" width="112" height="78" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="742" y="30" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">5. Hiển thị</text>
+  <text x="742" y="58" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" fill="#d91c1c">Vieejt</text>
+  <path d="M 715 65 Q 719 62 723 65 T 731 65 T 739 65 T 747 65 T 755 65 T 763 65 T 769 65" fill="none" stroke="#d91c1c" stroke-width="1.5"/>
+  <text x="742" y="80" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">Báo lỗi tức thì</text>
 
-<p>Sau mỗi chữ cái, máy ở một trong ba loại trạng thái.</p>
+  <!-- Concrete trace strip -->
+  <line x1="2" y1="108" x2="798" y2="108" stroke="#999" stroke-dasharray="4 3"/>
+  <text x="2" y="128" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#111">Ví dụ trên từ "Vieejt":</text>
+
+  <text x="66" y="156" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#111">V i e e j t</text>
+  <text x="66" y="174" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">6 glyph gốc</text>
+
+  <line x1="128" y1="152" x2="154" y2="152" stroke="#777" stroke-width="1.2" marker-end="url(#d1-arrow-gray)"/>
+
+  <text x="234" y="156" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#111">s440 s441 <tspan fill="#d91c1c">dead×4</tspan></text>
+  <text x="234" y="174" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">chết ngay ở chữ e</text>
+
+  <line x1="312" y1="152" x2="338" y2="152" stroke="#777" stroke-width="1.2" marker-end="url(#d1-arrow-gray)"/>
+
+  <text x="412" y="156" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#d91c1c">V.bad … t.bad</text>
+  <text x="412" y="174" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">lan lỗi từ t về V</text>
+
+  <line x1="486" y1="152" x2="512" y2="152" stroke="#777" stroke-width="1.2" marker-end="url(#d1-arrow-gray)"/>
+
+  <text x="586" y="156" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#111">chữ + squiggle</text>
+  <text x="586" y="174" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">tô đỏ từ bảng CPAL</text>
+
+  <line x1="660" y1="152" x2="686" y2="152" stroke="#777" stroke-width="1.2" marker-end="url(#d1-arrow-gray)"/>
+
+  <text x="742" y="157" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#d91c1c">Vieejt</text>
+  <path d="M 719 164 Q 723 161 727 164 T 735 164 T 743 164 T 751 164 T 759 164 T 765 164" fill="none" stroke="#d91c1c" stroke-width="1.4"/>
+  <text x="742" y="180" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">gạch đỏ liền nét</text>
+
+  <line x1="2" y1="196" x2="798" y2="196" stroke="#ddd"/>
+</svg>
+<figcaption>Hình 1: Toàn bộ quá trình soát chính tả diễn ra ngay trong bước shaping của trình duyệt (0 dòng JS).</figcaption>
+</figure>
+
+<h3>1. Font OpenType không chỉ để vẽ chữ</h3>
+
+<p>Một file font chứa hai phần: tập hợp các <strong>glyph</strong> (hình vẽ của từng chữ cái, dấu câu) và các <strong>OpenType substitution rule</strong> (bảng <code>GSUB</code>). Khi hiển thị văn bản, <strong>shaping engine</strong> của trình duyệt — như HarfBuzz trên Chrome, Firefox và Android — sẽ map từng ký tự sang glyph rồi chạy các rule trong font.</p>
+
+<p>Bình thường, các rule này dùng để nối chữ (như cặp <code>fi</code> thành ligature) hoặc đổi dáng chữ Ả Rập theo vị trí. Mỗi rule chỉ làm đúng một việc: <em>nếu glyph hiện tại và vài glyph xung quanh khớp điều kiện, hãy đổi nó sang một glyph khác</em>. Đặc biệt, OpenType <strong>không có biến nhớ</strong> và <strong>không tra cứu được từ điển</strong> — mọi logic soát chính tả phải xoay xở gói gọn trong hai giới hạn đó.</p>
+
+<h3>2. Gom 7.946 âm tiết tiếng Việt thành một Finite State Machine</h3>
+
+<p>Điểm thuận lợi của tiếng Việt là tập âm tiết gần như đóng: mỗi cụm chữ giữa hai khoảng trắng là một âm tiết và số lượng là hữu hạn. Gộp danh sách từ điển với thống kê từ văn bản thực tế, ta thu được <strong>7.946 âm tiết</strong> (chấp nhận cả hai kiểu đặt dấu như "hoà" và "hòa"). Bài toán kiểm tra chính tả nhờ vậy rút gọn thành: <em>chuỗi này có nằm trong danh sách 7.946 âm tiết hay không?</em></p>
+
+<p>Vì OpenType rule không tra được danh sách, một script Python biên dịch 7.946 âm tiết đó thành một <strong>finite state machine</strong> (cụ thể là minimal <strong>DFA</strong>): trước tiên xếp thành <strong>trie</strong> 9.591 node, sau đó gộp các node có cùng tập phần đuôi hợp lệ — chẳng hạn "việt", "tiếng" và "nghiêng" đều kết thúc ở chung state <code>s640</code> vì không thể gắn thêm chữ cái nào nữa. Sau khi tối giản, cả bộ từ vựng chỉ còn <strong>641 state</strong> và <strong>4.502 transition</strong>.</p>
+
+<figure>
+<svg width="800" height="316" viewBox="0 0 800 316" role="img" aria-label="Quá trình nén 7.946 âm tiết thành DFA và biểu đồ chuyển state cho việt, Vieejt và ngh">
+  <defs>
+    <marker id="d2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111"/>
+    </marker>
+    <marker id="d2-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d91c1c"/>
+    </marker>
+  </defs>
+
+  <!-- Top compression strip -->
+  <rect x="2" y="6" width="164" height="44" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="84" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">7.946 âm tiết</text>
+  <text x="84" y="41" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">Từ điển + corpus thật</text>
+
+  <line x1="166" y1="28" x2="196" y2="28" stroke="#111" stroke-width="1.3" marker-end="url(#d2-arrow)"/>
+
+  <rect x="200" y="6" width="174" height="44" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="287" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">Trie (9.591 node)</text>
+  <text x="287" y="41" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">Chung tiền tố đi chung nhánh</text>
+
+  <line x1="374" y1="28" x2="404" y2="28" stroke="#111" stroke-width="1.3" marker-end="url(#d2-arrow)"/>
+
+  <rect x="408" y="6" width="166" height="44" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="491" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">Minimize DFA</text>
+  <text x="491" y="41" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">Gộp các nhánh chung hậu tố</text>
+
+  <line x1="574" y1="28" x2="604" y2="28" stroke="#111" stroke-width="1.3" marker-end="url(#d2-arrow)"/>
+
+  <rect x="608" y="6" width="190" height="44" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <text x="703" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">Minimal DFA</text>
+  <text x="703" y="41" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#111">641 state · 4.502 edge</text>
+
+  <!-- Main graph canvas -->
+  <rect x="2" y="66" width="796" height="212" fill="#fff" stroke="#999" stroke-width="1"/>
+  <text x="16" y="86" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#111">Trích đoạn Finite State Machine thật (số state lấy từ DFA của font):</text>
+
+  <!-- Start arrow into s0 -->
+  <line x1="16" y1="168" x2="54" y2="168" stroke="#111" stroke-width="1.4" marker-end="url(#d2-arrow)"/>
+  <text x="33" y="159" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#555">bắt đầu</text>
+
+  <!-- s0 -->
+  <circle cx="78" cy="168" r="20" fill="#fff" stroke="#111" stroke-width="1.5"/>
+  <text x="78" y="172" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#111">s0</text>
+
+  <!-- Upper branch: s0 -> s440 -> s441 -> s464 -> s640 ("việt") -->
+  <path d="M 96 158 L 164 126" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#d2-arrow)"/>
+  <rect x="120" y="128" width="18" height="16" fill="#fff"/>
+  <text x="129" y="140" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#111">v</text>
+
+  <!-- s440 (prefix - dashed) -->
+  <circle cx="188" cy="120" r="21" fill="#fff" stroke="#111" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="188" y="124" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#111">s440</text>
+  <text x="188" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#555">"v"</text>
+
+  <line x1="209" y1="120" x2="294" y2="120" stroke="#111" stroke-width="1.4" marker-end="url(#d2-arrow)"/>
+  <text x="251" y="113" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#111">i</text>
+
+  <!-- s441 (accept - double circle) -->
+  <circle cx="322" cy="120" r="24" fill="#fff" stroke="#111" stroke-width="1.5"/>
+  <circle cx="322" cy="120" r="19" fill="none" stroke="#111" stroke-width="1.2"/>
+  <text x="322" y="124" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">s441</text>
+  <text x="322" y="156" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#111">"vi" ✓</text>
+
+  <line x1="346" y1="120" x2="436" y2="120" stroke="#111" stroke-width="1.4" marker-end="url(#d2-arrow)"/>
+  <text x="391" y="113" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#111">ệ</text>
+
+  <!-- s464 (prefix - dashed) -->
+  <circle cx="462" cy="120" r="21" fill="#fff" stroke="#111" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="462" y="124" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#111">s464</text>
+  <text x="462" y="153" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#555">"việ"</text>
+
+  <line x1="483" y1="120" x2="572" y2="120" stroke="#111" stroke-width="1.4" marker-end="url(#d2-arrow)"/>
+  <text x="527" y="113" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#111">t</text>
+
+  <!-- s640 (accept - double circle) -->
+  <circle cx="600" cy="120" r="24" fill="#fff" stroke="#111" stroke-width="1.5"/>
+  <circle cx="600" cy="120" r="19" fill="none" stroke="#111" stroke-width="1.2"/>
+  <text x="600" y="124" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">s640</text>
+  <text x="600" y="156" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#111">"việt" ✓</text>
+
+  <!-- Shared end state note -->
+  <rect x="638" y="98" width="144" height="44" fill="#fff" stroke="#999" stroke-dasharray="3 2"/>
+  <text x="710" y="117" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#333">"tiếng", "nghiêng"</text>
+  <text x="710" y="132" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#333">cũng về chung s640</text>
+
+  <!-- Dead branch from s441 on 'e' ("Vieejt") -->
+  <path d="M 340 136 L 470 208" fill="none" stroke="#d91c1c" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#d2-arrow-red)"/>
+  <rect x="372" y="168" width="84" height="17" fill="#fff"/>
+  <text x="414" y="180" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#d91c1c">e (không có)</text>
+
+  <!-- Dead node -->
+  <circle cx="498" cy="218" r="23" fill="#fff" stroke="#d91c1c" stroke-width="1.8"/>
+  <text x="498" y="222" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#d91c1c">dead</text>
+  <text x="498" y="255" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#d91c1c">"Vieejt" ✗</text>
+
+  <!-- Self loop on dead -->
+  <path d="M 520 208 C 562 186, 566 250, 520 228" fill="none" stroke="#d91c1c" stroke-width="1.4" marker-end="url(#d2-arrow-red)"/>
+  <text x="652" y="214" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#d91c1c">mọi ký tự sau đó (e, j, t...)</text>
+  <text x="652" y="229" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">đều kẹt lại ở dead</text>
+
+  <!-- Lower branch: s0 -> s178 -> s179 -> s180 ("ngh") -->
+  <path d="M 96 180 L 144 214" fill="none" stroke="#111" stroke-width="1.4" marker-end="url(#d2-arrow)"/>
+  <text x="114" y="210" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">n</text>
+
+  <circle cx="166" cy="224" r="19" fill="#fff" stroke="#111" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="166" y="228" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#111">s178</text>
+
+  <line x1="185" y1="224" x2="224" y2="224" stroke="#111" stroke-width="1.4" marker-end="url(#d2-arrow)"/>
+  <text x="205" y="217" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">g</text>
+
+  <circle cx="246" cy="224" r="19" fill="#fff" stroke="#111" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="246" y="228" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#111">s179</text>
+
+  <line x1="265" y1="224" x2="304" y2="224" stroke="#111" stroke-width="1.4" marker-end="url(#d2-arrow)"/>
+  <text x="285" y="217" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">h</text>
+
+  <circle cx="326" cy="224" r="19" fill="#fff" stroke="#111" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="326" y="228" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#111">s180</text>
+  <text x="246" y="260" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">"ngh": đang gõ dở (còn 18 nhánh hợp lệ tiếp theo)</text>
+
+  <!-- Legend -->
+  <circle cx="16" cy="298" r="8" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <circle cx="16" cy="298" r="5" fill="none" stroke="#111" stroke-width="1"/>
+  <text x="32" y="302" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#111"><tspan font-weight="700">Accept state</tspan> (âm tiết hợp lệ)</text>
+
+  <circle cx="256" cy="298" r="8" fill="#fff" stroke="#111" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="272" y="302" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#111"><tspan font-weight="700">Prefix state</tspan> (mới là phần đầu, đang gõ dở)</text>
+
+  <circle cx="566" cy="298" r="8" fill="#fff" stroke="#d91c1c" stroke-width="1.6"/>
+  <text x="582" y="302" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#111"><tspan font-weight="700" fill="#d91c1c">Dead state</tspan> (chắc chắn sai)</text>
+</svg>
+<figcaption>Hình 2: 7.946 âm tiết được nén thành Minimal DFA 641 state. Từ "việt" đi tới accept state <code>s640</code>, còn "Vieejt" rẽ sang <code>dead</code> ngay khi gặp chữ <code>e</code>.</figcaption>
+</figure>
+
+<h3>3. Mẹo "nhét" state vào chính tên của glyph</h3>
+
+<p>Vì OpenType rule không có biến để lưu state hiện tại, font dùng một mẹo đơn giản: <strong>nhân bản glyph để mã hoá state vào tên glyph</strong>. Chẳng hạn với chữ <code>i</code>, font tạo thêm các <strong>state glyph</strong> như <code>i.s373</code> hay <code>i.s441</code> có nét vẽ giống hệt chữ <code>i</code> thường.</p>
+
+<p>Khi một rule đổi <code>i</code> thành <code>i.s373</code>, mắt người nhìn không thấy gì khác biệt — nhưng rule của chữ cái đứng ngay sau đó nhìn sang trái sẽ nhận ra <code>i.s373</code> và biết máy đang ở state <code>373</code>. Ngoài 2.598 state glyph (tính cả chữ hoa/thường), mỗi chữ cái trong 337 chữ cái của font còn có một <code>dead glyph</code> và một <code>bad glyph</code> (bản duy nhất tô đỏ kèm squiggle). Tính cả glyph nét gạch, tổng cộng font thêm <strong>3.273 glyph</strong>.</p>
+
+<figure>
+<svg width="800" height="190" viewBox="0 0 800 190" role="img" aria-label="Cách nhân bản một chữ cái thành nhiều state glyph, dead glyph và bad glyph">
+  <defs>
+    <marker id="d3-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111"/>
+    </marker>
+  </defs>
+
+  <!-- Base glyph -->
+  <rect x="2" y="10" width="116" height="122" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="60" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#555">Glyph gốc</text>
+  <text x="60" y="84" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="44" font-weight="700" fill="#111">i</text>
+  <text x="60" y="116" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#111">i</text>
+
+  <!-- Arrow out -->
+  <line x1="118" y1="71" x2="152" y2="71" stroke="#111" stroke-width="1.4" marker-end="url(#d3-arrow)"/>
+
+  <!-- State glyph 1 -->
+  <rect x="158" y="10" width="142" height="122" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="229" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#555">State glyph</text>
+  <text x="229" y="84" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="44" font-weight="700" fill="#111">i</text>
+  <text x="229" y="116" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#111">i.s373</text>
+
+  <!-- State glyph 2 -->
+  <rect x="314" y="10" width="142" height="122" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="385" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#555">State glyph</text>
+  <text x="385" y="84" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="44" font-weight="700" fill="#111">i</text>
+  <text x="385" y="116" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#111">i.s441</text>
+
+  <!-- Dead glyph -->
+  <rect x="470" y="10" width="142" height="122" fill="#fff" stroke="#111" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="541" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#555">Dead glyph</text>
+  <text x="541" y="84" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="44" font-weight="700" fill="#111">i</text>
+  <text x="541" y="116" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#111">i.dead</text>
+
+  <!-- Bad glyph -->
+  <rect x="626" y="10" width="172" height="122" fill="#fff" stroke="#d91c1c" stroke-width="1.6"/>
+  <text x="712" y="30" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#d91c1c">Bad glyph (hiển thị lỗi)</text>
+  <text x="712" y="81" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="44" font-weight="700" fill="#d91c1c">i</text>
+  <path d="M 690 90 Q 695 86 700 90 T 710 90 T 720 90 T 730 90 T 734 90" fill="none" stroke="#d91c1c" stroke-width="2"/>
+  <text x="712" y="116" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" fill="#d91c1c">i.bad</text>
+
+  <!-- Bottom brackets -->
+  <path d="M 162 142 L 162 150 L 608 150 L 608 142" fill="none" stroke="#111" stroke-width="1.1"/>
+  <text x="385" y="170" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" fill="#111">Mắt người thấy <tspan font-weight="700">giống hệt nhau</tspan>, nhưng shaping engine đọc được tên để biết state</text>
+
+  <path d="M 630 142 L 630 150 L 794 150 L 794 142" fill="none" stroke="#d91c1c" stroke-width="1.2"/>
+  <text x="712" y="170" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#d91c1c">Duy nhất bản này vẽ đỏ</text>
+</svg>
+<figcaption>Hình 3: Thay vì lưu state vào biến, font dùng chính tên glyph làm "bộ nhớ" truyền sang chữ cái bên phải.</figcaption>
+</figure>
+
+<h3>4. Hai lượt quét (Sequence Flow): Trái → Phải rồi Phải → Trái</h3>
+
+<p>Toàn bộ thuật toán chạy qua đúng hai <strong>OpenType lookup</strong> nối tiếp nhau:</p>
 
 <ul>
-<li>Trạng thái chấp nhận nghĩa là các chữ cái đã đọc tạo thành một âm tiết có trong danh sách.</li>
-<li>Trạng thái dở dang nghĩa là các chữ cái đã đọc chưa phải âm tiết nhưng là phần đầu của một âm tiết, ví dụ "ngh".</li>
-<li>Trạng thái chết nghĩa là bảng chuyển không có đường đi tiếp, vì không âm tiết nào bắt đầu bằng các chữ cái đó, ví dụ "tie" không dấu.</li>
+<li><strong>Pass 1 — Quét từ trái sang phải (Chained Context Substitution):</strong> HarfBuzz duyệt từng chữ cái và thay glyph ngay tại chỗ. Khi xét một chữ cái, chữ bên trái đã mang state rồi, nên chỉ cần tra theo 3 nhánh: (1) bên trái là state <code>S</code> và có đường đi tới <code>T</code> → đổi sang state <code>T</code>; (2) không có đường đi hoặc bên trái đã <code>dead</code> → đổi thành <code>dead</code>; (3) bên trái không phải chữ cái (đầu dòng, dấu cách, dấu câu) → bắt đầu từ mới từ <code>s0</code>. Pass 1 gồm 4.419 rule chuyển state trong từ, 76 rule đầu từ và 1 rule <code>dead</code>.</li>
+<li><strong>Pass 2 — Quét ngược từ phải sang trái (Reverse Chained Substitution):</strong> Sau Pass 1, chỉ chữ cái <em>cuối cùng</em> của từ mới biết cả từ đúng hay sai, nhưng ta cần tô đỏ <em>cả từ</em>. OpenType hỗ trợ một loại lookup chạy ngược từ phải sang trái để chữ cuối chốt kết quả, rồi lan ngược từng chữ một về tận đầu từ.</li>
 </ul>
 
-<p>Bảng dưới đây ghi các trạng thái mà máy đi qua khi đọc từ "việt".</p>
+<figure>
+<svg width="800" height="368" viewBox="0 0 800 368" role="img" aria-label="Sequence flow hai lượt quét trái sang phải và phải sang trái trên từ tiengs">
+  <defs>
+    <marker id="d4-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111"/>
+    </marker>
+    <marker id="d4-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d91c1c"/>
+    </marker>
+    <marker id="d4-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#777"/>
+    </marker>
+  </defs>
 
-<table border="1" cellpadding="6">
-<tr><th>Đã đọc</th><td>v</td><td>vi</td><td>việ</td><td>việt</td></tr>
-<tr><th>Trạng thái</th><td>440</td><td>441</td><td>464</td><td>640</td></tr>
-<tr><th>Loại</th><td>dở dang</td><td>chấp nhận</td><td>dở dang</td><td>chấp nhận</td></tr>
-</table>
+  <!-- Row 1: Input -->
+  <text x="4" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">Đầu vào</text>
+  <text x="4" y="43" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">6 glyph gốc</text>
 
-<p>Một chương trình Python dựng máy trạng thái trong hai bước. Bước một, chương trình xếp 7.946 âm tiết thành một cây tiền tố có 9.591 nút, trong đó các âm tiết có chung phần đầu đi chung một nhánh. Bước hai, chương trình gộp các nút có cùng tập phần đuôi hợp lệ. Ví dụ "việt" và "nghiêng" kết thúc ở cùng trạng thái 640, vì cả hai là âm tiết trọn vẹn và không thêm được chữ cái nào nữa. Sau khi gộp, máy còn 641 trạng thái và 4.502 đường chuyển.</p>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700" fill="#111" text-anchor="middle">
+    <rect x="148" y="8" width="88" height="36" fill="#fff" stroke="#111" stroke-width="1.2"/><text x="192" y="31">t</text>
+    <rect x="256" y="8" width="88" height="36" fill="#fff" stroke="#111" stroke-width="1.2"/><text x="300" y="31">i</text>
+    <rect x="364" y="8" width="88" height="36" fill="#fff" stroke="#111" stroke-width="1.2"/><text x="408" y="31">e</text>
+    <rect x="472" y="8" width="88" height="36" fill="#fff" stroke="#111" stroke-width="1.2"/><text x="516" y="31">n</text>
+    <rect x="580" y="8" width="88" height="36" fill="#fff" stroke="#111" stroke-width="1.2"/><text x="624" y="31">g</text>
+    <rect x="688" y="8" width="88" height="36" fill="#fff" stroke="#111" stroke-width="1.2"/><text x="732" y="31">s</text>
+  </g>
 
-<h3>4. Trạng thái được ghi vào chính hình chữ</h3>
+  <!-- Divider 1 -->
+  <line x1="2" y1="64" x2="798" y2="64" stroke="#999" stroke-dasharray="4 3"/>
 
-<p>Luật không có biến để nhớ máy đang ở trạng thái nào, nên chúng tôi ghi trạng thái vào hình chữ. Với mỗi cặp chữ cái và trạng thái có thể xảy ra, phông chữ có thêm một hình chữ bản sao. Ví dụ hình chữ tên là i.s373 trông giống hệt chữ i, và tên của nó cho biết máy ở trạng thái 373 sau khi đọc chữ i đó.</p>
+  <!-- Down arrows Input -> Pass 1 -->
+  <g stroke="#777" stroke-width="1.2" marker-end="url(#d4-gray)">
+    <line x1="192" y1="44" x2="192" y2="78"/>
+    <line x1="300" y1="44" x2="300" y2="78"/>
+    <line x1="408" y1="44" x2="408" y2="78"/>
+    <line x1="516" y1="44" x2="516" y2="78"/>
+    <line x1="624" y1="44" x2="624" y2="78"/>
+    <line x1="732" y1="44" x2="732" y2="78"/>
+  </g>
 
-<p>Khi một luật đổi chữ i thành i.s373, người đọc không thấy gì thay đổi. Luật của chữ cái kế tiếp thì nhìn sang trái, thấy i.s373 và biết được trạng thái.</p>
+  <!-- Row 2: Pass 1 -->
+  <text x="4" y="96" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">Pass 1</text>
+  <text x="4" y="113" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#111">Trái → Phải</text>
+  <text x="4" y="129" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">Chạy DFA, ghi state</text>
 
-<p>Có 1.299 cặp chữ cái và trạng thái có thể xảy ra, và tính cả chữ hoa thì phông chữ có 2.598 bản sao mang trạng thái. Mỗi chữ cái trong 337 chữ cái của phông còn có một bản sao "chết" và một bản sao "sai". Bản sao "sai" là bản duy nhất được vẽ khác đi, với màu đỏ và nét gạch lượn sóng. Tính cả hình nét gạch, phông chữ có thêm 3.273 hình chữ.</p>
+  <rect x="148" y="82" width="88" height="44" fill="#fff" stroke="#111" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="192" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#111">t.s341</text>
+  <text x="192" y="118" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#555">s0 + t</text>
 
-<h3>5. Lượt thứ nhất đi từ trái sang phải để tính trạng thái</h3>
+  <line x1="236" y1="104" x2="252" y2="104" stroke="#111" stroke-width="1.5" marker-end="url(#d4-black)"/>
 
-<p>Bộ dựng chữ áp dụng một bảng luật bằng cách đi qua dòng chữ từ trái sang phải và thay hình chữ ngay tại chỗ. Vì vậy khi luật xét một chữ cái, chữ cái bên trái đã được thay bằng bản sao mang trạng thái. Với mỗi chữ cái, luật xét ba trường hợp theo thứ tự.</p>
+  <rect x="256" y="82" width="88" height="44" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="300" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#111">i.s373</text>
+  <text x="300" y="118" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#555">s341 + i</text>
+
+  <line x1="344" y1="104" x2="360" y2="104" stroke="#d91c1c" stroke-width="1.5" marker-end="url(#d4-red)"/>
+
+  <rect x="364" y="82" width="88" height="44" fill="#fff" stroke="#d91c1c" stroke-width="1.6"/>
+  <text x="408" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#d91c1c">e.dead</text>
+  <text x="408" y="118" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#d91c1c">s373+e ✗</text>
+
+  <line x1="452" y1="104" x2="468" y2="104" stroke="#d91c1c" stroke-width="1.5" marker-end="url(#d4-red)"/>
+
+  <rect x="472" y="82" width="88" height="44" fill="#fff" stroke="#d91c1c" stroke-width="1.3"/>
+  <text x="516" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#d91c1c">n.dead</text>
+  <text x="516" y="118" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#555">sau dead</text>
+
+  <line x1="560" y1="104" x2="576" y2="104" stroke="#d91c1c" stroke-width="1.5" marker-end="url(#d4-red)"/>
+
+  <rect x="580" y="82" width="88" height="44" fill="#fff" stroke="#d91c1c" stroke-width="1.3"/>
+  <text x="624" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#d91c1c">g.dead</text>
+  <text x="624" y="118" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#555">sau dead</text>
+
+  <line x1="668" y1="104" x2="684" y2="104" stroke="#d91c1c" stroke-width="1.5" marker-end="url(#d4-red)"/>
+
+  <rect x="688" y="82" width="88" height="44" fill="#fff" stroke="#d91c1c" stroke-width="1.3"/>
+  <text x="732" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#d91c1c">s.dead</text>
+  <text x="732" y="118" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#555">sau dead</text>
+
+  <text x="462" y="150" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">Từ s373 không có đường đi qua chữ "e" → từ "e" trở đi đều rơi vào dead</text>
+
+  <!-- Divider 2 -->
+  <line x1="2" y1="168" x2="798" y2="168" stroke="#999" stroke-dasharray="4 3"/>
+
+  <!-- Down arrow on rightmost char into Pass 2 -->
+  <line x1="732" y1="126" x2="732" y2="184" stroke="#d91c1c" stroke-width="1.6" marker-end="url(#d4-red)"/>
+
+  <!-- Row 3: Pass 2 -->
+  <text x="4" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">Pass 2</text>
+  <text x="4" y="219" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#d91c1c">Phải → Trái</text>
+  <text x="4" y="235" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">Chốt cuối, lan về</text>
+
+  <rect x="148" y="188" width="88" height="44" fill="#fff" stroke="#d91c1c" stroke-width="1.3"/>
+  <text x="192" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#d91c1c">t.bad</text>
+  <text x="192" y="224" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#555">copy ←</text>
+
+  <line x1="256" y1="210" x2="240" y2="210" stroke="#d91c1c" stroke-width="1.5" marker-end="url(#d4-red)"/>
+
+  <rect x="256" y="188" width="88" height="44" fill="#fff" stroke="#d91c1c" stroke-width="1.3"/>
+  <text x="300" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#d91c1c">i.bad</text>
+  <text x="300" y="224" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#555">copy ←</text>
+
+  <line x1="364" y1="210" x2="348" y2="210" stroke="#d91c1c" stroke-width="1.5" marker-end="url(#d4-red)"/>
+
+  <rect x="364" y="188" width="88" height="44" fill="#fff" stroke="#d91c1c" stroke-width="1.3"/>
+  <text x="408" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#d91c1c">e.bad</text>
+  <text x="408" y="224" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#555">copy ←</text>
+
+  <line x1="472" y1="210" x2="456" y2="210" stroke="#d91c1c" stroke-width="1.5" marker-end="url(#d4-red)"/>
+
+  <rect x="472" y="188" width="88" height="44" fill="#fff" stroke="#d91c1c" stroke-width="1.3"/>
+  <text x="516" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#d91c1c">n.bad</text>
+  <text x="516" y="224" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#555">copy ←</text>
+
+  <line x1="580" y1="210" x2="564" y2="210" stroke="#d91c1c" stroke-width="1.5" marker-end="url(#d4-red)"/>
+
+  <rect x="580" y="188" width="88" height="44" fill="#fff" stroke="#d91c1c" stroke-width="1.3"/>
+  <text x="624" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#d91c1c">g.bad</text>
+  <text x="624" y="224" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" fill="#555">copy ←</text>
+
+  <line x1="688" y1="210" x2="672" y2="210" stroke="#d91c1c" stroke-width="1.5" marker-end="url(#d4-red)"/>
+
+  <rect x="688" y="188" width="88" height="44" fill="#fff" stroke="#d91c1c" stroke-width="2.2"/>
+  <text x="732" y="208" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" fill="#d91c1c">s.bad</text>
+  <text x="732" y="224" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="700" fill="#d91c1c">chốt sai!</text>
+
+  <text x="462" y="256" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">Chữ cuối là s.dead → đổi thành s.bad, rồi lần lượt kéo g, n, e, i, t thành .bad hết</text>
+
+  <!-- Divider 3 -->
+  <line x1="2" y1="274" x2="798" y2="274" stroke="#999" stroke-dasharray="4 3"/>
+
+  <!-- Row 4: Output -->
+  <text x="4" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">Hiển thị</text>
+  <text x="4" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#555">COLR / CPAL</text>
+
+  <rect x="148" y="290" width="628" height="50" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="462" y="320" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22" font-weight="700" letter-spacing="4" fill="#d91c1c">tiengs</text>
+  <path d="M 402 328 Q 407 324 412 328 T 422 328 T 432 328 T 442 328 T 452 328 T 462 328 T 472 328 T 482 328 T 492 328 T 502 328 T 512 328 T 522 328" fill="none" stroke="#d91c1c" stroke-width="2"/>
+</svg>
+<figcaption>Hình 4: Sequence flow 2 lượt trên từ <code>tiengs</code>. Kết quả thật khi render bằng font này: <span class="vn">tiengs</span>.</figcaption>
+</figure>
+
+<p>Cụ thể, ở Pass 2, mỗi glyph được xét theo <strong>6 rule ưu tiên từ trên xuống dưới</strong> (khớp rule nào dùng ngay rule đó):</p>
 
 <ol>
-<li>Nếu bên trái là bản sao mang trạng thái S, và bảng chuyển có đường từ S qua chữ cái này đến trạng thái T, thì luật thay chữ cái bằng bản sao mang trạng thái T.</li>
-<li>Nếu bên trái là bản sao mang trạng thái nhưng bảng chuyển không có đường đi, hoặc bên trái là bản sao chết, thì luật thay chữ cái bằng bản sao chết.</li>
-<li>Nếu bên trái không phải chữ cái, ví dụ dấu cách, dấu câu hoặc đầu dòng, thì chữ cái này mở đầu một từ mới và luật tính từ trạng thái 0.</li>
+<li>Bên phải là <code>bad glyph</code> → đổi chữ này thành <code>bad glyph</code> (lan lỗi sang trái).</li>
+<li>Bên phải là chữ cái thường → trả chữ này về glyph thường (lan kết quả hợp lệ sang trái).</li>
+<li>Chữ hiện tại là <code>dead glyph</code> → đổi thành <code>bad glyph</code> (chữ cuối bị chết).</li>
+<li>Chữ hiện tại mang <code>accept state</code> → trả về glyph thường (âm tiết hợp lệ).</li>
+<li>Chữ hiện tại mang <code>prefix state</code> và theo sau là dấu cách, dấu câu hoặc chữ số → đổi thành <code>bad glyph</code> (đã kết thúc từ nhưng chưa thành âm tiết).</li>
+<li>Chữ hiện tại mang <code>prefix state</code> và đứng cuối dòng/đoạn → trả về glyph thường (đợi người dùng gõ tiếp).</li>
 </ol>
 
-<p>Lượt thứ nhất có 4.419 luật cho các đường chuyển bên trong từ, 76 luật cho chữ cái đầu từ và 1 luật cho trường hợp chết.</p>
+<figure>
+<svg width="800" height="222" viewBox="0 0 800 222" role="img" aria-label="So sánh 3 kịch bản chốt kết quả ở Pass 2: từ đúng việt, từ gõ dở ngh và từ kết thúc dở ngh,">
+  <defs>
+    <marker id="d5-black" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111"/>
+    </marker>
+    <marker id="d5-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d91c1c"/>
+    </marker>
+  </defs>
 
-<h3>6. Lượt thứ hai đi từ phải sang trái để đánh dấu cả từ</h3>
+  <!-- Outer minimal table border -->
+  <rect x="2" y="6" width="796" height="210" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <line x1="2" y1="76" x2="798" y2="76" stroke="#ccc"/>
+  <line x1="2" y1="146" x2="798" y2="146" stroke="#ccc"/>
 
-<p>Sau lượt thứ nhất, chỉ chữ cái cuối cùng của từ cho biết từ đó đúng hay sai, trong khi cả từ cần đổi màu. OpenType có một loại luật chạy ngược từ phải sang trái. Lượt thứ hai dùng loại luật đó và xét từng bản sao theo sáu luật, luật nào khớp trước thì được dùng.</p>
+  <!-- Case 1: việt -->
+  <text x="16" y="36" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">A. Hợp lệ</text>
+  <text x="16" y="53" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">Âm tiết trọn vẹn</text>
 
-<ol>
-<li>Nếu hình chữ bên phải là bản sao "sai", thì chữ cái này cũng thành bản sao "sai".</li>
-<li>Nếu hình chữ bên phải là một chữ cái đã trở lại hình thường, thì chữ cái này cũng trở lại hình thường.</li>
-<li>Nếu chữ cái này là bản sao chết, thì nó thành bản sao "sai".</li>
-<li>Nếu chữ cái này mang trạng thái chấp nhận, thì nó trở lại hình thường.</li>
-<li>Nếu chữ cái này mang trạng thái dở dang và theo sau là dấu cách, dấu câu hoặc chữ số, thì nó thành bản sao "sai".</li>
-<li>Nếu chữ cái này mang trạng thái dở dang và đứng cuối đoạn văn, thì nó trở lại hình thường, vì người gõ có thể còn gõ tiếp.</li>
-</ol>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="middle">
+    <rect x="138" y="25" width="56" height="32" fill="#fff" stroke="#999"/><text x="166" y="45" fill="#333">v.s440</text>
+    <rect x="200" y="25" width="56" height="32" fill="#fff" stroke="#999"/><text x="228" y="45" fill="#333">i.s441</text>
+    <rect x="262" y="25" width="56" height="32" fill="#fff" stroke="#999"/><text x="290" y="45" fill="#333">ệ.s464</text>
+    <rect x="324" y="25" width="60" height="32" fill="#fff" stroke="#111" stroke-width="1.8"/><text x="354" y="45" font-weight="700" fill="#111">t.s640</text>
+  </g>
+  <line x1="392" y1="41" x2="428" y2="41" stroke="#111" stroke-width="1.4" marker-end="url(#d5-black)"/>
+  <text x="440" y="36" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111">Rule 4 → Rule 2 (lan ←)</text>
+  <text x="440" y="53" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">s640 là accept → trả cả từ về thường</text>
+  <rect x="692" y="22" width="90" height="38" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="737" y="47" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" fill="#111">việt</text>
 
-<p>Luật 1 và luật 2 chép kết luận từ chữ cái bên phải sang. Bốn luật còn lại chỉ khớp với chữ cái cuối cùng của từ, là nơi kết luận được đưa ra.</p>
+  <!-- Case 2: ngh (end of line) -->
+  <text x="16" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#111">B. Gõ dở</text>
+  <text x="16" y="123" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">Đứng cuối dòng</text>
 
-<p>Bảng dưới đây ghi lại hai lượt với từ "tiengs". Ô s341 nghĩa là chữ t đã thành bản sao t.s341, và các số trạng thái lấy từ nhật ký chạy thật của HarfBuzz.</p>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="middle">
+    <rect x="138" y="95" width="56" height="32" fill="#fff" stroke="#999"/><text x="166" y="115" fill="#333">n.s178</text>
+    <rect x="200" y="95" width="56" height="32" fill="#fff" stroke="#999"/><text x="228" y="115" fill="#333">g.s179</text>
+    <rect x="262" y="95" width="60" height="32" fill="#fff" stroke="#111" stroke-width="1.5" stroke-dasharray="4 3"/><text x="292" y="115" font-weight="700" fill="#111">h.s180</text>
+    <rect x="328" y="95" width="56" height="32" fill="#fff" stroke="#bbb" stroke-dasharray="3 2"/><text x="356" y="115" font-size="10" fill="#666">hết dòng</text>
+  </g>
+  <line x1="392" y1="111" x2="428" y2="111" stroke="#111" stroke-width="1.4" marker-end="url(#d5-black)"/>
+  <text x="440" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111">Rule 6 → Rule 2 (lan ←)</text>
+  <text x="440" y="123" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">prefix ở cuối dòng → giữ nguyên, chờ gõ tiếp</text>
+  <rect x="692" y="92" width="90" height="38" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="737" y="117" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" fill="#111">ngh</text>
 
-<table border="1" cellpadding="4">
-<tr><th>Chữ gõ</th><td>t</td><td>i</td><td>e</td><td>n</td><td>g</td><td>s</td></tr>
-<tr><th>Sau lượt 1</th><td>s341</td><td>s373</td><td>chết</td><td>chết</td><td>chết</td><td>chết</td></tr>
-<tr><th>Sau lượt 2</th><td>sai</td><td>sai</td><td>sai</td><td>sai</td><td>sai</td><td>sai</td></tr>
-<tr><th>Hiển thị</th><td colspan="6"><span class="vn">tiengs</span></td></tr>
-</table>
+  <!-- Case 3: ngh, -->
+  <text x="16" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#d91c1c">C. Gõ thiếu</text>
+  <text x="16" y="193" font-family="system-ui, -apple-system, sans-serif" font-size="10" fill="#555">Gặp dấu cách/câu</text>
 
-<p>Từ trạng thái 373, bảng chuyển không có đường đi qua chữ e, nên chữ e và mọi chữ cái sau nó đều chết. Ở lượt thứ hai, chữ s là chữ cái cuối và là bản sao chết, nên luật 3 đánh dấu nó sai. Sau đó luật 1 lần lượt chép kết luận sang g, n, e, i và t.</p>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" text-anchor="middle">
+    <rect x="138" y="165" width="56" height="32" fill="#fff" stroke="#999"/><text x="166" y="185" fill="#333">n.s178</text>
+    <rect x="200" y="165" width="56" height="32" fill="#fff" stroke="#999"/><text x="228" y="185" fill="#333">g.s179</text>
+    <rect x="262" y="165" width="60" height="32" fill="#fff" stroke="#d91c1c" stroke-width="1.6"/><text x="292" y="185" font-weight="700" fill="#d91c1c">h.s180</text>
+    <rect x="328" y="165" width="56" height="32" fill="#fff" stroke="#111" stroke-width="1.4"/><text x="356" y="185" font-size="14" font-weight="700" fill="#111">,</text>
+  </g>
+  <line x1="392" y1="181" x2="428" y2="181" stroke="#d91c1c" stroke-width="1.5" marker-end="url(#d5-red)"/>
+  <text x="440" y="176" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#d91c1c">Rule 5 → Rule 1 (lan ←)</text>
+  <text x="440" y="193" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">prefix gặp dấu phẩy → chốt sai, lan đỏ cả từ</text>
+  <rect x="692" y="162" width="90" height="38" fill="#fff" stroke="#d91c1c" stroke-width="1.4"/>
+  <text x="736" y="185" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700" fill="#d91c1c">ngh<tspan fill="#111">,</tspan></text>
+  <path d="M 714 191 Q 718 188 722 191 T 730 191 T 738 191 T 744 191" fill="none" stroke="#d91c1c" stroke-width="1.7"/>
+</svg>
+<figcaption>Hình 5: Chuỗi <code>ngh</code> đứng cuối dòng vẫn còn 18 ký tự hợp lệ theo sau nên chưa bị gạch; chỉ khi gặp dấu cách hoặc dấu câu như <span class="vn">ngh,</span> thì Pass 2 mới chốt lỗi.</figcaption>
+</figure>
 
-<p>Luật 5 và luật 6 là lý do một từ gõ dở không bị gạch ngay. Ví dụ "ngh" đứng cuối đoạn văn không bị gạch vì còn 18 chữ cái có thể theo sau nó. Khi có dấu phẩy theo sau thì nó bị gạch: <span class="vn">ngh,</span></p>
+<h3>5. Tô màu đỏ và gạch sóng bằng kỹ thuật Color Font (<code>COLR</code> / <code>CPAL</code>)</h3>
 
-<h3>7. Màu đỏ đến từ kỹ thuật phông chữ màu</h3>
+<p>Mỗi <code>bad glyph</code> thực chất là một <strong>color glyph</strong> — dùng đúng cơ chế của emoji font. Trong bảng <code>COLR</code>, một <code>bad glyph</code> được chồng từ hai <strong>layer</strong> cùng lấy màu đỏ từ bảng <strong>palette</strong> <code>CPAL</code> (có sẵn cả bản cho nền sáng lẫn nền tối): một layer vẽ nét <strong>squiggle</strong> (gạch lượn sóng) ở dưới baseline và một layer vẽ lại chữ cái gốc. Vì font là monospace (mỗi ô chữ rộng bằng nhau), nét sóng của các chữ đứng cạnh nhau tự khớp nối thành một đường liền mạch dưới cả từ.</p>
 
-<p>Bản sao "sai" là một hình chữ màu, cùng kỹ thuật với các phông biểu tượng cảm xúc (emoji). Một hình chữ màu gồm nhiều lớp, và mỗi lớp lấy màu từ một bảng màu nằm trong phông chữ. Bản sao "sai" có hai lớp màu đỏ là nét gạch lượn sóng và chữ cái. Nét gạch của các chữ cái đứng cạnh nhau nối liền thành một đường dưới cả từ.</p>
+<figure>
+<svg width="800" height="150" viewBox="0 0 800 150" role="img" aria-label="Cấu trúc 2 layer COLR/CPAL của một bad glyph và cách các nét squiggle nối liền nhau">
+  <defs>
+    <marker id="d6-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111"/>
+    </marker>
+  </defs>
 
-<h3>8. Chúng tôi lập trình phông chữ bằng Python</h3>
+  <!-- Layer 1: Squiggle -->
+  <rect x="2" y="10" width="120" height="130" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="62" y="29" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#111">Layer 1: squiggle</text>
+  <line x1="16" y1="82" x2="108" y2="82" stroke="#bbb" stroke-dasharray="3 2"/>
+  <path d="M 16 96 L 28 91 L 51 101 L 74 91 L 97 101 L 108 96" fill="none" stroke="#d91c1c" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="62" y="124" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#555">màu CPAL[1]</text>
 
-<p>Không ai vẽ tay 3.273 hình chữ hay viết tay hơn 4.000 luật. Khoảng 650 dòng Python sinh ra và kiểm tra tất cả, và phần dựng phông chữ chạy xong trong khoảng hai giây. Chương trình gồm bốn tệp chạy theo thứ tự.</p>
+  <text x="139" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700" fill="#111">+</text>
 
-<ol>
-<li><code>build_syllables.py</code> gộp các danh sách nguồn, bỏ một số lỗi chính tả lẫn trong danh sách thống kê, rồi ghi ra tệp 7.946 âm tiết.</li>
-<li><code>dfa.py</code> dựng cây tiền tố và gộp thành máy 641 trạng thái.</li>
-<li><code>build_font.py</code> mở phông Iosevka bằng thư viện fontTools, thêm các bản sao, viết hai bảng luật và bảng màu, rồi lưu thành tệp WOFF2 nặng 55 KB.</li>
-<li><code>check_font.py</code> dùng HarfBuzz để dựng chữ thử và so kết quả với danh sách.</li>
-</ol>
+  <!-- Layer 2: Base letter -->
+  <rect x="156" y="10" width="120" height="130" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="216" y="29" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#111">Layer 2: glyph gốc</text>
+  <line x1="170" y1="82" x2="262" y2="82" stroke="#bbb" stroke-dasharray="3 2"/>
+  <text x="216" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="48" font-weight="700" fill="#d91c1c">e</text>
+  <text x="216" y="124" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#555">màu CPAL[0]</text>
 
-<p>Bước kiểm tra dựng thử toàn bộ 7.946 âm tiết và 20.000 câu ngẫu nhiên có lẫn từ sai. Kết quả của phông chữ phải khớp với danh sách ở từng từ.</p>
+  <text x="293" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="700" fill="#111">=</text>
 
-<p>Lỗi khó tìm nhất xuất hiện khi trang được khai báo là tiếng Việt. Phông Iosevka gốc có một luật riêng cho tiếng Việt, và luật đó tách chữ "ế" thành chữ e và hai dấu rời trước khi luật chính tả chạy. Vì thế từ "Tiếng" từng bị gạch đỏ. Chúng tôi đã bỏ luật đó khỏi phông chữ.</p>
+  <!-- Combined bad glyph -->
+  <rect x="310" y="10" width="122" height="130" fill="#fff" stroke="#d91c1c" stroke-width="1.6"/>
+  <text x="371" y="29" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" fill="#d91c1c">e.bad</text>
+  <line x1="324" y1="82" x2="418" y2="82" stroke="#ddd" stroke-dasharray="3 2"/>
+  <text x="371" y="82" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="48" font-weight="700" fill="#d91c1c">e</text>
+  <path d="M 326 96 L 338 91 L 361 101 L 384 91 L 407 101 L 418 96" fill="none" stroke="#d91c1c" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="371" y="124" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#555">COLR glyph</text>
 
-<h3>9. Những việc phông chữ chưa làm được</h3>
+  <line x1="436" y1="75" x2="468" y2="75" stroke="#111" stroke-width="1.4" marker-end="url(#d6-arrow)"/>
 
-<p>Phông chữ chỉ biết một âm tiết có tồn tại hay không, và nó không hiểu nghĩa của câu.</p>
+  <!-- Seamless monospace tiling -->
+  <rect x="474" y="10" width="324" height="130" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="636" y="29" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#111">Ghép cạnh nhau trong font monospace:</text>
+
+  <g stroke="#ccc" stroke-dasharray="2 2" fill="none">
+    <rect x="516" y="42" width="40" height="66"/>
+    <rect x="556" y="42" width="40" height="66"/>
+    <rect x="596" y="42" width="40" height="66"/>
+    <rect x="636" y="42" width="40" height="66"/>
+    <rect x="676" y="42" width="40" height="66"/>
+    <rect x="716" y="42" width="40" height="66"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" font-weight="700" fill="#d91c1c" text-anchor="middle">
+    <text x="536" y="83">V</text>
+    <text x="576" y="83">i</text>
+    <text x="616" y="83">e</text>
+    <text x="656" y="83">e</text>
+    <text x="696" y="83">j</text>
+    <text x="736" y="83">t</text>
+  </g>
+  <path d="M 516 97 L 521 93 L 531 101 L 541 93 L 551 101 L 556 97
+           L 561 93 L 571 101 L 581 93 L 591 101 L 596 97
+           L 601 93 L 611 101 L 621 93 L 631 101 L 636 97
+           L 641 93 L 651 101 L 661 93 L 671 101 L 676 97
+           L 681 93 L 691 101 L 701 93 L 711 101 L 716 97
+           L 721 93 L 731 101 L 741 93 L 751 101 L 756 97"
+        fill="none" stroke="#d91c1c" stroke-width="2.1" stroke-linejoin="round"/>
+  <text x="636" y="127" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">Các đoạn sóng khớp mép ô → thành 1 đường liền</text>
+</svg>
+<figcaption>Hình 6: Mỗi <code>bad glyph</code> gồm 2 layer màu đỏ trong bảng <code>COLR</code>/<code>CPAL</code>, tự nối thành một đường gạch sóng liên tục.</figcaption>
+</figure>
+
+<h3>6. Tự động build và test toàn bộ font bằng Python</h3>
+
+<p>Tất nhiên không ai vẽ tay 3.273 glyph hay viết tay hơn 4.000 OpenType rule. Toàn bộ build pipeline chỉ gói gọn trong khoảng <strong>650 dòng Python</strong> và chạy xong trong khoảng <strong>2 giây</strong>, xuất ra file WOFF2 nhẹ đúng <strong>55 KB</strong>.</p>
+
+<figure>
+<svg width="800" height="114" viewBox="0 0 800 114" role="img" aria-label="Build pipeline 4 bước bằng Python để tạo và kiểm tra file font WOFF2">
+  <defs>
+    <marker id="d7-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111"/>
+    </marker>
+  </defs>
+
+  <!-- Step 1 -->
+  <rect x="2" y="10" width="178" height="92" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="91" y="31" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111">1. build_syllables.py</text>
+  <text x="91" y="51" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">Gộp từ điển + corpus,</text>
+  <text x="91" y="66" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">lọc bỏ từ sai lẫn vào</text>
+  <text x="91" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#111">→ 7.946 âm tiết</text>
+
+  <line x1="180" y1="56" x2="204" y2="56" stroke="#111" stroke-width="1.4" marker-end="url(#d7-arrow)"/>
+
+  <!-- Step 2 -->
+  <rect x="208" y="10" width="178" height="92" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="297" y="31" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111">2. dfa.py</text>
+  <text x="297" y="51" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">Dựng Trie (9.591 node)</text>
+  <text x="297" y="66" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">và tối giản thành DFA</text>
+  <text x="297" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#111">→ 641 state</text>
+
+  <line x1="386" y1="56" x2="410" y2="56" stroke="#111" stroke-width="1.4" marker-end="url(#d7-arrow)"/>
+
+  <!-- Step 3 -->
+  <rect x="414" y="10" width="178" height="92" fill="#fff" stroke="#111" stroke-width="1.2"/>
+  <text x="503" y="31" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111">3. build_font.py</text>
+  <text x="503" y="51" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">Mở Iosevka (fontTools),</text>
+  <text x="503" y="66" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">ghép glyph, GSUB, COLR</text>
+  <text x="503" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#111">→ 55 KB .woff2</text>
+
+  <line x1="592" y1="56" x2="616" y2="56" stroke="#111" stroke-width="1.4" marker-end="url(#d7-arrow)"/>
+
+  <!-- Step 4 -->
+  <rect x="620" y="10" width="178" height="92" fill="#fff" stroke="#111" stroke-width="1.8"/>
+  <text x="709" y="31" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" fill="#111">4. check_font.py</text>
+  <text x="709" y="51" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">Chạy thử HarfBuzz trên</text>
+  <text x="709" y="66" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" fill="#555">7.946 từ + 20.000 câu</text>
+  <text x="709" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" fill="#111">→ 100% khớp DFA</text>
+</svg>
+<figcaption>Hình 7: Toàn bộ quy trình biên dịch danh sách âm tiết thành file font WOFF2 (~650 dòng Python, build ~2 giây) và kiểm thử tự động bằng HarfBuzz.</figcaption>
+</figure>
+
+<p>Một bug khá thú vị gặp phải lúc build: khi trang HTML khai báo <code>lang="vi"</code>, tính năng <code>locl</code> mặc định của font Iosevka gốc sẽ tách chữ "ế" thành chữ <code>e</code> cộng hai dấu rời <em>trước khi</em> các rule soát chính tả kịp chạy — làm chữ "Tiếng" bị gạch đỏ oan. Loại bỏ feature <code>locl</code> đó khỏi font gốc đã xử lý dứt điểm lỗi này.</p>
+
+<h3>7. Giới hạn hiện tại</h3>
+
+<p>Font chỉ kiểm tra xem một âm tiết có tồn tại trong tiếng Việt hay không, chứ không hiểu ngữ cảnh của cả câu:</p>
 
 <ul>
-<li>Một từ sai nhưng vẫn là âm tiết có thật thì không bị gạch, ví dụ "chính tã" hay "bàng quang với thời cuộc".</li>
-<li>Từ tiếng Anh, tên riêng nước ngoài và chữ viết tắt luôn bị gạch.</li>
-<li>Phông chữ mới được thử trên Chrome. Safari và các ứng dụng Windows dùng bộ dựng chữ khác và chưa được thử.</li>
-<li>Phông chữ chỉ có một kiểu là Regular.</li>
+<li>Những lỗi sai nghĩa nhưng vẫn là âm tiết có thật sẽ không bị bắt — ví dụ "chính tã" hay "bàng quang với thời cuộc".</li>
+<li>Từ tiếng Anh, tên riêng nước ngoài và chữ viết tắt sẽ bị gạch đỏ.</li>
+<li>Hiện mới test trên Chrome (HarfBuzz). Safari (CoreText) và các ứng dụng Windows (DirectWrite) dùng shaping engine khác nên chưa được kiểm thử đầy đủ.</li>
+<li>Hiện font chỉ có một weight duy nhất là Regular.</li>
 </ul>
 
-<p>Phông chữ tên là Iosevka Vieejt. "Vieejt" là thứ hiện ra khi bạn gõ chữ "Việt" mà quên bật bộ gõ Telex, nên phông chữ gạch đỏ cả tên của chính nó. Bạn có thể <a href="IosevkaVieejt-Regular.woff2" download>tải tệp phông chữ</a> (WOFF2, 55 KB) và dùng trên trang của bạn với hai luật CSS đầu tiên ở phía trên. Mã nguồn của phông chữ và của trang này nằm ở <a href="https://github.com/betty2310/vieejt">github.com/betty2310/vieejt</a>.</p>
+<p>Font có tên <strong>Iosevka Vieejt</strong> — "Vieejt" là thứ hiện ra khi bạn gõ "Việt" mà quên bật bộ gõ Telex, nên font tự gạch đỏ luôn cả tên của chính nó. Bạn có thể <a href="IosevkaVieejt-Regular.woff2" download>tải file font tại đây</a> (WOFF2, 55 KB) và nhúng vào trang web của mình chỉ với hai CSS rule đầu tiên ở phần trên. Toàn bộ source code của font và trang này nằm ở <a href="https://github.com/betty2310/vieejt">github.com/betty2310/vieejt</a>.</p>
 
 <hr>
 
@@ -193,31 +739,29 @@ textarea {
 <ul>
 <li>Ý tưởng
   <ul>
-  <li>Shu Ding làm <a href="https://geist-mono-highlight.vercel.app/">Geist Mono Highlight</a>, một phông chữ tự tô màu mã nguồn. Cách đưa phần xử lý vào luật của phông chữ bắt nguồn từ dự án đó.</li>
-  <li><a href="https://github.com/betty2310">betty2310</a> nêu ý tưởng soát chính tả tiếng Việt bằng phông chữ và thực hiện dự án này.</li>
+  <li>Shu Ding với dự án <a href="https://geist-mono-highlight.vercel.app/">Geist Mono Highlight</a> — một font tự syntax-highlight mã nguồn. Ý tưởng nhúng logic xử lý vào OpenType rule bắt nguồn từ đó.</li>
+  <li><a href="https://github.com/betty2310">betty2310</a> đề xuất ý tưởng soát chính tả tiếng Việt bằng font và thực hiện dự án này.</li>
   </ul>
 </li>
-<li>Phông chữ gốc
+<li>Font gốc
   <ul>
-  <li>Renzhi Li (Belleve Invis) làm phông <a href="https://github.com/be5invis/Iosevka">Iosevka</a> và phát hành theo giấy phép SIL Open Font License. Iosevka Vieejt là một bản sửa đổi của Iosevka.</li>
+  <li>Renzhi Li (Belleve Invis) — tác giả của <a href="https://github.com/be5invis/Iosevka">Iosevka</a> (giấy phép SIL Open Font License). Iosevka Vieejt là bản chỉnh sửa dựa trên Iosevka.</li>
   </ul>
 </li>
 <li>Dữ liệu
   <ul>
-  <li>Luong Hieu Thi công bố <a href="https://www.hieuthi.com/blog/2017/03/21/all-vietnamese-syllables.html">danh sách âm tiết thống kê từ văn bản</a>.</li>
-  <li>Trang <a href="https://luom.tv/2015/11/01/danh-sach-am-tiet-tieng-viet-xep-theo-van/">luom.tv</a> và kho <a href="https://github.com/vietnameselanguage/syllable">vietnameselanguage/syllable</a> công bố danh sách âm tiết theo từ điển.</li>
-  <li>Các bài viết trên Wikipedia tiếng Việt là văn bản dùng để đo tỉ lệ bắt lỗi.</li>
+  <li>Luong Hieu Thi chia sẻ <a href="https://www.hieuthi.com/blog/2017/03/21/all-vietnamese-syllables.html">danh sách âm tiết thống kê từ văn bản thực tế</a>.</li>
+  <li>Trang <a href="https://luom.tv/2015/11/01/danh-sach-am-tiet-tieng-viet-xep-theo-van/">luom.tv</a> và repo <a href="https://github.com/vietnameselanguage/syllable">vietnameselanguage/syllable</a> chia sẻ danh sách âm tiết theo từ điển.</li>
+  <li>Các bài viết trên Wikipedia tiếng Việt được dùng để đo tỉ lệ bắt lỗi.</li>
   </ul>
 </li>
 <li>Công cụ
   <ul>
-  <li>Thư viện <a href="https://github.com/fonttools/fonttools">fontTools</a> đọc và ghi tệp phông chữ.</li>
-  <li>Bộ dựng chữ <a href="https://github.com/harfbuzz/harfbuzz">HarfBuzz</a> chạy các luật trong trình duyệt và trong bước kiểm tra.</li>
+  <li>Thư viện <a href="https://github.com/fonttools/fonttools">fontTools</a> để đọc, chỉnh sửa và xuất file font.</li>
+  <li>Shaping engine <a href="https://github.com/harfbuzz/harfbuzz">HarfBuzz</a> để chạy các OpenType rule trong trình duyệt và trong bước test.</li>
   </ul>
 </li>
 </ul>
-
-<p class="vn">Hết giờ. Các em nghỉ.</p>
 
 </body>
 </html>
