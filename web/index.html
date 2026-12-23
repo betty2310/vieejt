@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- No script can run on this page. -->
+<meta http-equiv="Content-Security-Policy" content="script-src 'none'">
+<title>Phông chữ này biết tiếng Việt</title>
+<meta name="description" content="Một phông chữ tự gạch đỏ lỗi chính tả tiếng Việt ngay khi bạn gõ. Trang này không có JavaScript và chỉ có ba luật CSS.">
+<!-- All the CSS on this page. Nothing here colours or underlines text. -->
+<style>
+@font-face {
+  font-family: "Iosevka Vieejt";
+  src: url(
+    "IosevkaVieejt-Regular.woff2");
+}
+.vn {
+  font-family: "Iosevka Vieejt", monospace;
+}
+textarea {
+  font-size: 1.4em;
+  width: 100%;
+  box-sizing: border-box;
+}
+</style>
+</head>
+<body>
+
+<h1 class="vn">Phông chữ này biết tiếng Vieejt.</h1>
+
+<p>Chữ cuối cùng của dòng trên bị gõ sai, và chính phông chữ đã tô đỏ và gạch chân chữ đó. Phông chữ thuộc 7.946 âm tiết tiếng Việt, và nó soát từng từ ngay lúc trình duyệt vẽ chữ lên màn hình.</p>
+
+<p>Phông chữ làm việc giống cô giáo lớp Một của bạn, chỉ khác là nó không gọi phụ huynh.</p>
+
+<h2>Bạn gõ thử</h2>
+
+<p><label for="vo">Bạn hãy xoá đoạn văn trong ô dưới đây rồi gõ câu của bạn. Bạn có thể cố ý gõ sai, ví dụ bỏ quên dấu hoặc tắt bộ gõ tiếng Việt.</label></p>
+
+<textarea id="vo" class="vn" rows="6" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off">Thưa cô, hôm nay em nộp bài muộn vì con mèo ngồi lên bàn phím.
+Em xin hứa sẽ ko taí phạm nưã. Em camr ơn cô nhiều lắmm ạ!
+Tái bút: bài này em tự làm, em thề.</textarea>
+
+<p>Một từ đang gõ dở chưa bị gạch ngay. Phông chữ chờ bạn gõ dấu cách hoặc dấu câu rồi mới kết luận, trừ khi không âm tiết nào bắt đầu bằng các chữ cái bạn đã gõ.</p>
+
+<h2>Trang này không có JavaScript</h2>
+
+<p>Trang này là HTML thuần và không chạy một dòng JavaScript nào, vì một thẻ meta ở đầu trang chặn mọi script. Trang có đúng ba luật CSS, chép lại nguyên văn dưới đây. Luật thứ nhất nạp tệp phông chữ. Luật thứ hai gán phông chữ cho tiêu đề, ô gõ và các ví dụ. Luật thứ ba chỉnh cỡ chữ và chiều rộng của ô gõ.</p>
+
+<pre>@font-face {
+  font-family: "Iosevka Vieejt";
+  src: url(
+    "IosevkaVieejt-Regular.woff2");
+}
+.vn {
+  font-family: "Iosevka Vieejt", monospace;
+}
+textarea {
+  font-size: 1.4em;
+  width: 100%;
+  box-sizing: border-box;
+}</pre>
+
+<p>Không có luật nào tô màu đỏ hay gạch chân. Bạn có thể bấm chuột phải rồi chọn "Xem nguồn trang" để kiểm tra.</p>
+
+<hr>
+
+<h2>Phông chữ làm việc đó như thế nào</h2>
+
+<p>Phông chữ chứa danh sách âm tiết tiếng Việt, được viết lại thành các luật thay hình chữ. Khi trình duyệt vẽ chữ, nó chạy các luật đó, và từ nào không có trong danh sách thì bị đổi sang hình chữ màu đỏ. Chín mục dưới đây giải thích từng bước.</p>
+
+<h3>1. Phông chữ nào cũng có luật thay hình chữ</h3>
+
+<p>Một tệp phông chữ chứa hai thứ. Thứ nhất là các hình chữ, tiếng Anh gọi là glyph, và mỗi hình chữ là nét vẽ của một chữ cái hoặc một dấu. Thứ hai là các luật thay hình chữ, viết theo chuẩn OpenType.</p>
+
+<p>Khi trình duyệt hiển thị văn bản, một chương trình gọi là bộ dựng chữ (shaping engine) chọn hình chữ cho từng ký tự rồi áp dụng các luật trong phông chữ. Chrome, Firefox và Android dùng bộ dựng chữ tên là HarfBuzz.</p>
+
+<p>Mỗi luật nói rằng nếu gặp một hình chữ và các hình chữ bên cạnh thoả một điều kiện, thì thay hình chữ đó bằng một hình chữ khác. Ví dụ, nhiều phông chữ thay hai chữ f và i đứng liền nhau bằng một hình nối liền. Chữ Ả Rập cũng cần các luật như vậy để đổi dáng chữ theo vị trí trong từ.</p>
+
+<p>Các luật có hai giới hạn. Một luật chỉ nhìn được vài hình chữ đứng gần, và nó chỉ làm được một việc là đổi hình chữ này thành hình chữ khác. Luật không có biến để ghi nhớ, và luật không tra được danh sách. Toàn bộ phần soát chính tả phải được viết trong hai giới hạn đó.</p>
+
+<h3>2. Tiếng Việt có số âm tiết hữu hạn</h3>
+
+<p>Trong chữ viết tiếng Việt, mỗi cụm chữ cái nằm giữa hai dấu cách là một âm tiết, và số âm tiết đang dùng là hữu hạn. Chúng tôi gộp một danh sách lấy từ từ điển với một danh sách thống kê từ văn bản thật, và thu được 7.946 âm tiết. Danh sách nhận cả hai cách đặt dấu, ví dụ "hoà" và "hòa", vì cả hai đều được dùng hằng ngày.</p>
+
+<p>Nhờ danh sách, câu hỏi "từ này có viết đúng không" được đổi thành câu hỏi đơn giản hơn là "từ này có nằm trong danh sách không".</p>
+
+<h3>3. Danh sách được đổi thành một máy trạng thái</h3>
+
+<p>Luật trong phông chữ không tra được danh sách, nên chúng tôi đổi danh sách thành một máy trạng thái hữu hạn (finite automaton). Máy gồm các trạng thái được đánh số và một bảng chuyển. Máy bắt đầu ở trạng thái 0 và đọc từ trái sang phải, mỗi lần một chữ cái. Với trạng thái hiện tại và chữ cái vừa đọc, bảng chuyển cho biết trạng thái tiếp theo.</p>
+
+<p>Sau mỗi chữ cái, máy ở một trong ba loại trạng thái.</p>
+
+<ul>
+<li>Trạng thái chấp nhận nghĩa là các chữ cái đã đọc tạo thành một âm tiết có trong danh sách.</li>
+<li>Trạng thái dở dang nghĩa là các chữ cái đã đọc chưa phải âm tiết nhưng là phần đầu của một âm tiết, ví dụ "ngh".</li>
+<li>Trạng thái chết nghĩa là bảng chuyển không có đường đi tiếp, vì không âm tiết nào bắt đầu bằng các chữ cái đó, ví dụ "tie" không dấu.</li>
+</ul>
+
+<p>Bảng dưới đây ghi các trạng thái mà máy đi qua khi đọc từ "việt".</p>
+
+<table border="1" cellpadding="6">
+<tr><th>Đã đọc</th><td>v</td><td>vi</td><td>việ</td><td>việt</td></tr>
+<tr><th>Trạng thái</th><td>440</td><td>441</td><td>464</td><td>640</td></tr>
+<tr><th>Loại</th><td>dở dang</td><td>chấp nhận</td><td>dở dang</td><td>chấp nhận</td></tr>
+</table>
+
+<p>Một chương trình Python dựng máy trạng thái trong hai bước. Bước một, chương trình xếp 7.946 âm tiết thành một cây tiền tố có 9.591 nút, trong đó các âm tiết có chung phần đầu đi chung một nhánh. Bước hai, chương trình gộp các nút có cùng tập phần đuôi hợp lệ. Ví dụ "việt" và "nghiêng" kết thúc ở cùng trạng thái 640, vì cả hai là âm tiết trọn vẹn và không thêm được chữ cái nào nữa. Sau khi gộp, máy còn 641 trạng thái và 4.502 đường chuyển.</p>
+
+<h3>4. Trạng thái được ghi vào chính hình chữ</h3>
+
+<p>Luật không có biến để nhớ máy đang ở trạng thái nào, nên chúng tôi ghi trạng thái vào hình chữ. Với mỗi cặp chữ cái và trạng thái có thể xảy ra, phông chữ có thêm một hình chữ bản sao. Ví dụ hình chữ tên là i.s373 trông giống hệt chữ i, và tên của nó cho biết máy ở trạng thái 373 sau khi đọc chữ i đó.</p>
+
+<p>Khi một luật đổi chữ i thành i.s373, người đọc không thấy gì thay đổi. Luật của chữ cái kế tiếp thì nhìn sang trái, thấy i.s373 và biết được trạng thái.</p>
+
+<p>Có 1.299 cặp chữ cái và trạng thái có thể xảy ra, và tính cả chữ hoa thì phông chữ có 2.598 bản sao mang trạng thái. Mỗi chữ cái trong 337 chữ cái của phông còn có một bản sao "chết" và một bản sao "sai". Bản sao "sai" là bản duy nhất được vẽ khác đi, với màu đỏ và nét gạch lượn sóng. Tính cả hình nét gạch, phông chữ có thêm 3.273 hình chữ.</p>
+
+<h3>5. Lượt thứ nhất đi từ trái sang phải để tính trạng thái</h3>
+
+<p>Bộ dựng chữ áp dụng một bảng luật bằng cách đi qua dòng chữ từ trái sang phải và thay hình chữ ngay tại chỗ. Vì vậy khi luật xét một chữ cái, chữ cái bên trái đã được thay bằng bản sao mang trạng thái. Với mỗi chữ cái, luật xét ba trường hợp theo thứ tự.</p>
+
+<ol>
+<li>Nếu bên trái là bản sao mang trạng thái S, và bảng chuyển có đường từ S qua chữ cái này đến trạng thái T, thì luật thay chữ cái bằng bản sao mang trạng thái T.</li>
+<li>Nếu bên trái là bản sao mang trạng thái nhưng bảng chuyển không có đường đi, hoặc bên trái là bản sao chết, thì luật thay chữ cái bằng bản sao chết.</li>
+<li>Nếu bên trái không phải chữ cái, ví dụ dấu cách, dấu câu hoặc đầu dòng, thì chữ cái này mở đầu một từ mới và luật tính từ trạng thái 0.</li>
+</ol>
+
+<p>Lượt thứ nhất có 4.419 luật cho các đường chuyển bên trong từ, 76 luật cho chữ cái đầu từ và 1 luật cho trường hợp chết.</p>
+
+<h3>6. Lượt thứ hai đi từ phải sang trái để đánh dấu cả từ</h3>
+
+<p>Sau lượt thứ nhất, chỉ chữ cái cuối cùng của từ cho biết từ đó đúng hay sai, trong khi cả từ cần đổi màu. OpenType có một loại luật chạy ngược từ phải sang trái. Lượt thứ hai dùng loại luật đó và xét từng bản sao theo sáu luật, luật nào khớp trước thì được dùng.</p>
+
+<ol>
+<li>Nếu hình chữ bên phải là bản sao "sai", thì chữ cái này cũng thành bản sao "sai".</li>
+<li>Nếu hình chữ bên phải là một chữ cái đã trở lại hình thường, thì chữ cái này cũng trở lại hình thường.</li>
+<li>Nếu chữ cái này là bản sao chết, thì nó thành bản sao "sai".</li>
+<li>Nếu chữ cái này mang trạng thái chấp nhận, thì nó trở lại hình thường.</li>
+<li>Nếu chữ cái này mang trạng thái dở dang và theo sau là dấu cách, dấu câu hoặc chữ số, thì nó thành bản sao "sai".</li>
+<li>Nếu chữ cái này mang trạng thái dở dang và đứng cuối đoạn văn, thì nó trở lại hình thường, vì người gõ có thể còn gõ tiếp.</li>
+</ol>
+
+<p>Luật 1 và luật 2 chép kết luận từ chữ cái bên phải sang. Bốn luật còn lại chỉ khớp với chữ cái cuối cùng của từ, là nơi kết luận được đưa ra.</p>
+
+<p>Bảng dưới đây ghi lại hai lượt với từ "tiengs". Ô s341 nghĩa là chữ t đã thành bản sao t.s341, và các số trạng thái lấy từ nhật ký chạy thật của HarfBuzz.</p>
+
+<table border="1" cellpadding="4">
+<tr><th>Chữ gõ</th><td>t</td><td>i</td><td>e</td><td>n</td><td>g</td><td>s</td></tr>
+<tr><th>Sau lượt 1</th><td>s341</td><td>s373</td><td>chết</td><td>chết</td><td>chết</td><td>chết</td></tr>
+<tr><th>Sau lượt 2</th><td>sai</td><td>sai</td><td>sai</td><td>sai</td><td>sai</td><td>sai</td></tr>
+<tr><th>Hiển thị</th><td colspan="6"><span class="vn">tiengs</span></td></tr>
+</table>
+
+<p>Từ trạng thái 373, bảng chuyển không có đường đi qua chữ e, nên chữ e và mọi chữ cái sau nó đều chết. Ở lượt thứ hai, chữ s là chữ cái cuối và là bản sao chết, nên luật 3 đánh dấu nó sai. Sau đó luật 1 lần lượt chép kết luận sang g, n, e, i và t.</p>
+
+<p>Luật 5 và luật 6 là lý do một từ gõ dở không bị gạch ngay. Ví dụ "ngh" đứng cuối đoạn văn không bị gạch vì còn 18 chữ cái có thể theo sau nó. Khi có dấu phẩy theo sau thì nó bị gạch: <span class="vn">ngh,</span></p>
+
+<h3>7. Màu đỏ đến từ kỹ thuật phông chữ màu</h3>
+
+<p>Bản sao "sai" là một hình chữ màu, cùng kỹ thuật với các phông biểu tượng cảm xúc (emoji). Một hình chữ màu gồm nhiều lớp, và mỗi lớp lấy màu từ một bảng màu nằm trong phông chữ. Bản sao "sai" có hai lớp màu đỏ là nét gạch lượn sóng và chữ cái. Nét gạch của các chữ cái đứng cạnh nhau nối liền thành một đường dưới cả từ.</p>
+
+<h3>8. Chúng tôi lập trình phông chữ bằng Python</h3>
+
+<p>Không ai vẽ tay 3.273 hình chữ hay viết tay hơn 4.000 luật. Khoảng 650 dòng Python sinh ra và kiểm tra tất cả, và phần dựng phông chữ chạy xong trong khoảng hai giây. Chương trình gồm bốn tệp chạy theo thứ tự.</p>
+
+<ol>
+<li><code>build_syllables.py</code> gộp các danh sách nguồn, bỏ một số lỗi chính tả lẫn trong danh sách thống kê, rồi ghi ra tệp 7.946 âm tiết.</li>
+<li><code>dfa.py</code> dựng cây tiền tố và gộp thành máy 641 trạng thái.</li>
+<li><code>build_font.py</code> mở phông Iosevka bằng thư viện fontTools, thêm các bản sao, viết hai bảng luật và bảng màu, rồi lưu thành tệp WOFF2 nặng 55 KB.</li>
+<li><code>check_font.py</code> dùng HarfBuzz để dựng chữ thử và so kết quả với danh sách.</li>
+</ol>
+
+<p>Bước kiểm tra dựng thử toàn bộ 7.946 âm tiết và 20.000 câu ngẫu nhiên có lẫn từ sai. Kết quả của phông chữ phải khớp với danh sách ở từng từ.</p>
+
+<p>Lỗi khó tìm nhất xuất hiện khi trang được khai báo là tiếng Việt. Phông Iosevka gốc có một luật riêng cho tiếng Việt, và luật đó tách chữ "ế" thành chữ e và hai dấu rời trước khi luật chính tả chạy. Vì thế từ "Tiếng" từng bị gạch đỏ. Chúng tôi đã bỏ luật đó khỏi phông chữ.</p>
+
+<h3>9. Những việc phông chữ chưa làm được</h3>
+
+<p>Phông chữ chỉ biết một âm tiết có tồn tại hay không, và nó không hiểu nghĩa của câu.</p>
+
+<ul>
+<li>Một từ sai nhưng vẫn là âm tiết có thật thì không bị gạch, ví dụ "chính tã" hay "bàng quang với thời cuộc".</li>
+<li>Từ tiếng Anh, tên riêng nước ngoài và chữ viết tắt luôn bị gạch.</li>
+<li>Phông chữ mới được thử trên Chrome. Safari và các ứng dụng Windows dùng bộ dựng chữ khác và chưa được thử.</li>
+<li>Phông chữ chỉ có một kiểu là Regular.</li>
+</ul>
+
+<p>Phông chữ tên là Iosevka Vieejt. "Vieejt" là thứ hiện ra khi bạn gõ chữ "Việt" mà quên bật bộ gõ Telex, nên phông chữ gạch đỏ cả tên của chính nó. Bạn có thể <a href="IosevkaVieejt-Regular.woff2" download>tải tệp phông chữ</a> (WOFF2, 55 KB) và dùng trên trang của bạn với hai luật CSS đầu tiên ở phía trên.</p>
+
+<hr>
+
+<h2>Cảm ơn</h2>
+
+<ul>
+<li>Ý tưởng
+  <ul>
+  <li>Shu Ding làm <a href="https://geist-mono-highlight.vercel.app/">Geist Mono Highlight</a>, một phông chữ tự tô màu mã nguồn. Cách đưa phần xử lý vào luật của phông chữ bắt nguồn từ dự án đó.</li>
+  <li><a href="https://github.com/betty2310">betty2310</a> nêu ý tưởng soát chính tả tiếng Việt bằng phông chữ và thực hiện dự án này.</li>
+  </ul>
+</li>
+<li>Phông chữ gốc
+  <ul>
+  <li>Renzhi Li (Belleve Invis) làm phông <a href="https://github.com/be5invis/Iosevka">Iosevka</a> và phát hành theo giấy phép SIL Open Font License. Iosevka Vieejt là một bản sửa đổi của Iosevka.</li>
+  </ul>
+</li>
+<li>Dữ liệu
+  <ul>
+  <li>Luong Hieu Thi công bố <a href="https://www.hieuthi.com/blog/2017/03/21/all-vietnamese-syllables.html">danh sách âm tiết thống kê từ văn bản</a>.</li>
+  <li>Trang <a href="https://luom.tv/2015/11/01/danh-sach-am-tiet-tieng-viet-xep-theo-van/">luom.tv</a> và kho <a href="https://github.com/vietnameselanguage/syllable">vietnameselanguage/syllable</a> công bố danh sách âm tiết theo từ điển.</li>
+  <li>Các bài viết trên Wikipedia tiếng Việt là văn bản dùng để đo tỉ lệ bắt lỗi.</li>
+  </ul>
+</li>
+<li>Công cụ
+  <ul>
+  <li>Thư viện <a href="https://github.com/fonttools/fonttools">fontTools</a> đọc và ghi tệp phông chữ.</li>
+  <li>Bộ dựng chữ <a href="https://github.com/harfbuzz/harfbuzz">HarfBuzz</a> chạy các luật trong trình duyệt và trong bước kiểm tra.</li>
+  </ul>
+</li>
+</ul>
+
+<p class="vn">Hết giờ. Các em nghỉ.</p>
+
+</body>
+</html>
