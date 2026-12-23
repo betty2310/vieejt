@@ -1,0 +1,9 @@
+[project]
+name = "vieejt"
+version = "0.1.0"
+description = "A font that marks misspelled Vietnamese syllables using only OpenType rules"
+requires-python = ">=3.11"
+dependencies = ["fonttools>=4.55", "brotli>=1.1", "uharfbuzz>=0.45"]
+
+[dependency-groups]
+research = ["scikit-learn>=1.5"]  # only for tools/nn_baseline.py

@@ -1,0 +1,3 @@
+# Syllables to accept on top of the source lists, one per line.
+kạn   # Bắc Kạn
+kông  # Hồng Kông, Mê Kông
