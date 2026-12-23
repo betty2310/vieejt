@@ -8,11 +8,17 @@ This is a proof of concept: one weight, tested in Chromium only.
 
 ## Try it
 
+The page is live at <https://betty2310.github.io/vieejt/>. Type in the text box.
+
+`web/index.html` is plain HTML with three CSS rules, which load the font and size the text box. It blocks all scripts with a Content-Security-Policy tag, and it explains in Vietnamese how the font works.
+
+To run it locally:
+
 ```sh
 python3 -m http.server --directory web
 ```
 
-Open the page and type in the text box. `web/index.html` is plain HTML with three CSS rules, which load the font and size the text box. It blocks all scripts with a Content-Security-Policy tag, and it explains in Vietnamese how the font works.
+A workflow copies `web/` to the `gh-pages` branch on every push to `main`, and GitHub Pages serves that branch.
 
 To use the font elsewhere:
 

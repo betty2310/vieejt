@@ -1,0 +1,31 @@
+name: Publish page
+
+# GitHub Pages serves the gh-pages branch. This copies web/ onto it.
+on:
+  push:
+    branches: [main]
+    paths: [web/**, .github/workflows/pages.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: publish-page
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Commit web/ onto gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages
+          tree=$(git rev-parse HEAD:web)
+          if [ "$tree" = "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
+            echo "gh-pages already matches web/"
+            exit 0
+          fi
+          commit=$(git commit-tree "$tree" -p FETCH_HEAD -m "Publish web/ from ${GITHUB_SHA::7}")
+          git push origin "$commit:refs/heads/gh-pages"
